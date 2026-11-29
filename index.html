@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffe4ef">
+  <title>Para minha Princesaaaa ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #71364f;
+      background: linear-gradient(180deg, #fff7fa, #ffeaf2 55%, #fff7fa);
+    }
+    .hero {
+      min-height: 92vh; display: grid; place-items: center; text-align: center;
+      padding: 45px 20px; position: relative; overflow: hidden;
+      background: radial-gradient(circle at top, #fff 0, #ffe1ed 60%, #ffd4e5 100%);
+    }
+    .hero::before, .hero::after {
+      content: "♡"; position: absolute; color: #f2a6c3; opacity: .45;
+      font-size: 150px; animation: float 5s ease-in-out infinite;
+    }
+    .hero::before { left: 5%; top: 12%; }
+    .hero::after { right: 7%; bottom: 10%; animation-delay: 1.5s; }
+    @keyframes float { 50% { transform: translateY(-18px) rotate(8deg); } }
+    .hero-content { max-width: 720px; position: relative; z-index: 1; animation: arrive 1.1s ease both; }
+    @keyframes arrive { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    .sparkle { color: #d7779e; letter-spacing: 8px; font-size: 20px; }
+    .section-heart { text-align: center; color: #d7779e; font-size: 23px; margin: 5px 0 18px; }
+    .reason, .photo, .letter, .paper, .music-box { transition: transform .25s ease, box-shadow .25s ease; }
+    .reason:hover, .photo:hover, .letter:hover { transform: translateY(-3px); box-shadow: 0 12px 26px #a63c6716; }
+    .music-start { border: 0; border-radius: 30px; padding: 14px 24px; margin: 12px 7px; background: #c94f82; color: white; font: 15px Arial,sans-serif; cursor: pointer; box-shadow: 0 7px 18px #c94f8230; }
+    .music-start:hover { background: #ad3e6d; }
+    #musicPlayer { display: none; position: relative; width: 100%; max-width: 560px; margin: 18px auto 0; aspect-ratio: 16/9; }
+    #musicPlayer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 12px; }
+    .eyebrow { letter-spacing: 3px; text-transform: uppercase; font: 12px Arial,sans-serif; color: #b65b80; }
+    h1 { font-size: clamp(46px, 9vw, 82px); margin: 18px 0; color: #b83e70; font-weight: normal; }
+    .subtitle { font-size: clamp(18px, 3vw, 23px); line-height: 1.6; }
+    .button {
+      display: inline-block; border: 0; border-radius: 30px; padding: 14px 24px;
+      margin: 12px 7px; background: #c94f82; color: white; text-decoration: none;
+      font: 15px Arial,sans-serif; cursor: pointer; box-shadow: 0 7px 18px #c94f8230;
+      transition: .2s;
+    }
+    .button:hover { transform: translateY(-2px); background: #ad3e6d; }
+    section { max-width: 980px; margin: auto; padding: 68px 20px; }
+    h2 { text-align: center; color: #b83e70; font-size: clamp(30px, 5vw, 42px); font-weight: normal; margin: 0 0 15px; }
+    .intro { text-align: center; line-height: 1.7; max-width: 680px; margin: 0 auto 30px; }
+    .paper {
+      max-width: 720px; margin: 24px auto; padding: 28px; background: #fff;
+      border: 1px solid #f7ccdc; border-radius: 18px; box-shadow: 0 10px 30px #a63c6710;
+      line-height: 1.85; font-size: 18px;
+    }
+    .reasons { display: grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr)); gap: 15px; }
+    .reason { background: #fff; padding: 22px; border-radius: 17px; text-align: center; border: 1px solid #f7d1df; line-height: 1.6; }
+    .reason span { display: block; font-size: 28px; margin-bottom: 8px; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 15px; }
+    .photo { background: #fff; padding: 10px; border-radius: 14px; box-shadow: 0 7px 20px #a63c6712; }
+    .photo img { width: 100%; height: 260px; object-fit: cover; border-radius: 9px; display: block; }
+    .photo p { text-align: center; margin: 10px 4px 4px; }
+    .placeholder {
+      min-height: 210px; display: grid; place-items: center; text-align: center;
+      background: #fff0f6; border: 2px dashed #e9a9c2; border-radius: 10px; padding: 20px;
+      font: 14px Arial,sans-serif; color: #a14c70;
+    }
+    .letter-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 14px; }
+    .letter {
+      background: #fff; border: 1px solid #f3c4d6; border-radius: 16px; padding: 22px 15px;
+      color: #a83e70; font: 16px Arial,sans-serif; cursor: pointer; min-height: 110px;
+    }
+    .letter:hover { background: #fff0f6; }
+    .letter-content { display: none; margin-top: 12px; color: #71364f; line-height: 1.6; font: 15px Georgia,serif; }
+    .letter.open .letter-content { display: block; }
+    .music-box { text-align: center; background: #fff; padding: 25px; border-radius: 18px; border: 1px solid #f7d1df; }
+    audio { width: min(100%, 420px); margin-top: 12px; }
+    .final { text-align: center; background: #fff; border-radius: 20px; padding: 35px 22px; border: 1px solid #f4c6d8; }
+    #finalMessage { display: none; font-size: 20px; line-height: 1.8; margin-top: 25px; }
+    footer { text-align: center; padding: 30px 15px 45px; color: #a65b7b; font-size: 14px; }
+    .heart { color: #d34d82; }
+    @media (max-width: 500px) { .paper { padding: 22px; } .photo img { height: 230px; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">um cantinho feito com carinho</div>
+      <h1>Para minha Princesaaaa <span class="heart">♡</span></h1>
+      <p class="subtitle">Porque você merece muito mais que uma mensagem, minha vidaaa. Merece cada demonstração de carinho que eu puder fazer.</p>
+      <a class="button" href="#comeco">Entrar no nosso cantinho</a>
+    </div>
+  </header>
+
+  <main id="comeco">
+    <section>
+      <h2>Oiii, meu amorrr! 💗</h2>
+      <p class="intro">Amor da minhaaa vidaaa, eu fiz isso aqui pensando em você e em cada detalhezinhooo. Queria conseguir colocar tudo que sinto em palavras, mas você sabe que às vezes eu fico até sem saber como explicar KKKKK. Então fiz esse cantinho pra você ir lendo tudinho, e espero que cada pedacinho faça você sorrir. Minhaa Princesaaaa, isso aqui é todinho seu. ❤️</p>
+      <div class="paper">
+        Meu Amorrrr, eu queria que você soubesse o quanto é especial pra mim, de verdadeee. Mesmo com a distância, mesmo quando a saudade aperta e eu fico querendo estar pertinho, você continua sendo uma das partes mais bonitas dos meus dias. Minhaa vidaaa, fiz esse cantinho com carinho, pensando em você, pra você sorrir e lembrar o quanto é amada. Eu torço por você, pela sua felicidade, pelos seus sonhos e por tudinho que ainda vai conquistar. Te amo muitoooo, minha Princesaaaa. ❤️
+      </div>
+    </section>
+
+    <section>
+      <h2>Um tantinho dos motivos pelos quais eu amo você</h2>
+      <p class="intro">Meu Amorrr, se eu fosse escrever todos os motivos, isso aqui não ia ter fim KKKKKKK. Mas vou deixar alguns, só pra você lembrar de vez em quando o quanto é especial pra mim.</p>
+      <div class="reasons">
+        <div class="reason"><span>🌷</span>Seu jeitinhooo, que consegue melhorar até os meus dias mais difíceis.</div>
+        <div class="reason"><span>💞</span>O carinho que você tem comigo e cada atençãozinha sua.</div>
+        <div class="reason"><span>✨</span>Essa sua beleza absurda, por fora e por dentro, que me encanta cada dia mais.</div>
+        <div class="reason"><span>🥹</span>O jeito que você me escuta, até quando mando áudio falando pelos cotovelos KKKKK.</div>
+        <div class="reason"><span>🦋</span>Esse sorriso lindoooo que eu queria ver de pertinho agoraaa.</div>
+        <div class="reason"><span>❤️</span>Você ser exatamente quem é. Minha menina, meu amor, minha vida.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Nossos momentinhos 📸</h2>
+      <p class="intro">Aqui vão ficar nossas fotinhas, meu amorrr. Cada uma vai guardar um pedacinho da nossa história. Depois vou colocar nossas fotos de verdade, viu, minha Princesaaaa?</p>
+      <div class="gallery">
+        <div class="photo"><div class="placeholder">Coloque sua primeira foto em<br><b>fotos/foto1.jpg</b></div><p>Nós dois, meu amor ❤️</p></div>
+        <div class="photo"><div class="placeholder">Coloque sua segunda foto em<br><b>fotos/foto2.jpg</b></div><p>Uma lembrança nossa</p></div>
+        <div class="photo"><div class="placeholder">Coloque sua terceira foto em<br><b>fotos/foto3.jpg</b></div><p>Mais um pedacinho do nosso amor</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Cartinhas pra minha vidaaa 💌</h2>
+      <p class="intro">Abre uma por umaaa, Meu Amorrr. São cartinhas pequenininhas, mas feitas pensando em você e com todo carinho do mundo. ❤️</p>
+      <div class="letter-grid">
+        <button class="letter" onclick="toggleLetter(this)">💌 Quando a saudade apertarrr <div class="letter-content">Minhaa vidaaa, a saudade aperta por aqui também, viu?? Queria que a distância desse uma trégua e que a gente pudesse conversar pertinho, sem olhar o relógio. Até esse dia chegar, lembra que eu penso em você com carinho e desejo que seu dia seja lindooo. ❤️</div></button>
+        <button class="letter" onclick="toggleLetter(this)">🌸 Quando esquecer o quanto é especial <div class="letter-content">Minhaa Princesaaaa, nunca esqueça o quanto você é especial, o quanto merece coisas boas e o quanto seu jeitinho é único. Espero que você nunca deixe de acreditar em si mesma, nos seus sonhos e na pessoa linda que você é por dentro. ❤️</div></button>
+        <button class="letter" onclick="toggleLetter(this)">❤️ Sobre nós dois ❤️ <div class="letter-content">Meu Amorrr, ainda tem tanta coisinha que eu espero viver com você, tanta conversa, risada, planos e momentos simples que um dia vão virar lembranças lindas. Quero que tudo aconteça no seu tempo, com carinho, respeito, cuidado e amor. Você é muito importante pra mim, Minhaa vidaaa. ❤️</div></button>
+      </div>
+    </section>
+
+    <section>
+      <h2>A nossa músicaaa 🎶</h2>
+      <p class="intro">Meu Amorrr, essa música tem um espacinho especial aqui. Quando você quiser, aperta o botão e deixa ela tocar. ❤️</p>
+      <div class="music-box">
+        <p style="font-size:20px;color:#b83e70">🎧 Te Vivo — Luan Santana</p>
+        <p>Essa é pra você, meu amorrr. Toda vez que tocar, lembra de nós dois e de todo carinho que eu sinto por você. Aperta o play, minha Princesaaaa! ❤️</p>
+        <div style="position:relative;width:100%;max-width:560px;margin:18px auto 0;aspect-ratio:16/9">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/dWpGsK8Md28?rel=0"
+            title="Luan Santana - Te Vivo (Vídeo Oficial)"
+            style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p style="font:13px Arial,sans-serif;color:#a65b7b;margin-top:12px">A música começa quando ela apertar play. Alguns celulares não permitem reprodução automática.</p>
+        <p style="font:13px Arial,sans-serif"><a href="https://www.youtube.com/watch?v=dWpGsK8Md28" target="_blank" rel="noopener">Abrir o clipe oficial no YouTube</a></p>
+      </div>
+    </section>
+
+
+  </main>
+
+  <footer>Feito com muitooo carinho, para Minha Princesaaaa. <span class="heart">♡</span></footer>
+
+  <script>
+    function toggleLetter(button) {
+      button.classList.toggle("open");
+    }
+    function startMusic() {
+      const player = document.getElementById("musicPlayer");
+      player.style.display = "block";
+      player.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/dWpGsK8Md28?autoplay=1&rel=0" title="Te Vivo — Luan Santana" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+      player.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  </script>
+</body>
+</html>
